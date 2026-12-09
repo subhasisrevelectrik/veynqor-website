@@ -1,5 +1,6 @@
 import Link from "next/link";
 import EmailCaptureForm from "@/components/EmailCaptureForm";
+import VShadowConcept from "@/components/VShadowConcept";
 
 function HeroSection() {
   return (
@@ -126,6 +127,66 @@ function ProductCards() {
             </Link>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function VShadowSection() {
+  const points = [
+    "Ask a question by voice or point at the screen",
+    "Reads diagnostic data and never writes to the vehicle",
+    "Logs every part that comes off, so reassembly runs in reverse",
+    "Built to run on local NVIDIA hardware, where the connection is poor",
+  ];
+
+  return (
+    <section className="py-24 px-6 border-t border-white/5">
+      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <div className="mb-5">
+            <span className="text-xs font-medium px-3 py-1 rounded-full border bg-electric/10 text-electric border-electric/20">
+              In development
+            </span>
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            V-SHADOW
+            <span className="block text-electric text-balance">
+              An expert at the technician&apos;s shoulder.
+            </span>
+          </h2>
+          <p className="text-gray-400 mb-6">
+            V-SHADOW is an AI guide for hands-on vehicle repair. A depth camera
+            watches the work area. A screen marks the exact connector to unplug
+            or bolt to remove, and the system talks the technician through the
+            job one step at a time.
+          </p>
+          <ul className="space-y-3 mb-6">
+            {points.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-sm text-gray-400">
+                <svg className="w-4 h-4 text-electric mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="text-sm text-gray-500 mb-8">
+            The AI advises and the technician decides. First field test: a
+            retractable hardtop repair on a 2009 BMW Z4.
+          </p>
+          <Link
+            href="/products/v-shadow"
+            className="inline-flex items-center text-sm text-electric font-medium hover:gap-2 gap-1 transition-all"
+          >
+            Learn more
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
+        </div>
+
+        <VShadowConcept />
       </div>
     </section>
   );
@@ -289,6 +350,7 @@ export default function Home() {
     <>
       <HeroSection />
       <ProductCards />
+      <VShadowSection />
       <DepthAdvantage />
       <Stats />
       {/* TODO: restore <SocialProof /> with real partner logos */}

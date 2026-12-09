@@ -1,0 +1,276 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import VShadowConcept from "@/components/VShadowConcept";
+
+export const metadata: Metadata = {
+  title: "V-SHADOW: AI Repair Guide",
+  description:
+    "V-SHADOW is an AI guide for hands-on vehicle repair, now in development. A depth camera, a screen overlay and voice guidance walk a technician through an unfamiliar vehicle one step at a time.",
+  openGraph: {
+    title: "V-SHADOW: AI Repair Guide",
+    description:
+      "An AI guide for hands-on vehicle repair, now in development. It sees the work, marks the next step and talks the technician through it.",
+  },
+};
+
+export default function VShadowPage() {
+  const capabilities = [
+    {
+      title: "Sees the Work",
+      description:
+        "A depth camera watches the work area and tracks each part in 3D, so the guidance stays locked to the real vehicle in front of the technician.",
+    },
+    {
+      title: "Marks the Next Step",
+      description:
+        "A screen shows the live camera view and marks the exact connector to unplug or bolt to remove. No hunting through a manual for the right diagram.",
+    },
+    {
+      title: "Talks It Through",
+      description:
+        "Ask a question by voice or point at the screen. The answer comes out loud, one step at a time, while both hands stay on the job.",
+    },
+    {
+      title: "Reads the Vehicle",
+      description:
+        "V-SHADOW reads the vehicle's diagnostic data to see what the vehicle reports. It never writes to the vehicle.",
+    },
+    {
+      title: "Remembers Every Part",
+      description:
+        "Every part that comes off is logged with its step. Reassembly follows the same path in reverse, with nothing left on the bench.",
+    },
+    {
+      title: "Runs on Site",
+      description:
+        "V-SHADOW is built to run on local NVIDIA hardware, so it works where the connection is poor. A larger cloud model checks the hard questions.",
+    },
+  ];
+
+  const guardrails = [
+    "Reads vehicle data and never writes to it",
+    "Rules and safety gates around every session",
+    "Every step and every disagreement logged for review",
+  ];
+
+  const audiences = [
+    {
+      title: "Technicians on Unfamiliar Vehicles",
+      description:
+        "A combustion-engine technician repairing an EV for the first time gets step-by-step guidance on a platform they have never opened.",
+    },
+    {
+      title: "Fleets Without Factory Support",
+      description:
+        "Operators of EVs whose manufacturers have closed have no dealer network to call. Guided repair brings the procedure to the vehicle.",
+    },
+    {
+      title: "Training",
+      description:
+        "New technicians learn a procedure on the real vehicle, with a guide at their shoulder and a record of every step they took.",
+    },
+  ];
+
+  const stages = [
+    {
+      step: "Now",
+      title: "First Field Test",
+      description:
+        "A retractable hardtop repair on a 2009 BMW Z4. A real repair, run like a validation program, to measure where the guidance holds and where it needs work.",
+    },
+    {
+      step: "Next",
+      title: "Unfamiliar Vehicles",
+      description: (
+        <>
+          Guided repairs for technicians working on vehicles they do not know,
+          starting with EVs. Vehicle data from{" "}
+          <span className="whitespace-nowrap">V-DRIVE</span> feeds the guidance.
+        </>
+      ),
+    },
+    {
+      step: "Later",
+      title: "Beyond the Garage",
+      description:
+        "Technician training and other hands-on technical work where experienced hands are scarce.",
+    },
+  ];
+
+  return (
+    <>
+      {/* Hero */}
+      <section className="pt-16 pb-24 px-6 gradient-mesh">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center pt-12">
+            <div>
+              <Link
+                href="/products"
+                className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-300 transition-colors mb-6"
+              >
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Products
+              </Link>
+              <div className="mb-4">
+                <span className="text-xs font-medium px-3 py-1 rounded-full border bg-electric/10 text-electric border-electric/20">
+                  In development
+                </span>
+              </div>
+              <h1 className="text-4xl md:text-6xl font-bold text-white mb-2">
+                V-SHADOW
+              </h1>
+              <p className="text-electric text-lg font-medium mb-6">
+                AI Repair Guide
+              </p>
+              <p className="text-lg text-gray-400 mb-8">
+                An expert at the technician&apos;s shoulder. A depth camera watches the
+                work area, a screen marks the exact connector to unplug or bolt to
+                remove, and a voice talks the technician through the job one step at
+                a time.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center bg-electric hover:bg-electric-dark text-white font-medium px-6 py-3 rounded-lg transition-colors"
+                >
+                  Talk to Us
+                </Link>
+                <Link
+                  href="/roadmap"
+                  className="inline-flex items-center justify-center border border-white/10 hover:border-white/20 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+                >
+                  See the Roadmap
+                </Link>
+              </div>
+            </div>
+
+            <VShadowConcept />
+          </div>
+        </div>
+      </section>
+
+      {/* Capabilities */}
+      <section className="py-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold text-white mb-12">
+            What <span className="whitespace-nowrap">V-SHADOW</span> does
+          </h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {capabilities.map((cap) => (
+              <div
+                key={cap.title}
+                className="rounded-xl border border-white/5 bg-surface p-6"
+              >
+                <h3 className="text-white font-semibold mb-3">{cap.title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  {cap.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Human in control */}
+      <section className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-3xl font-bold text-white mb-4">
+                The AI advises.
+                <br />
+                <span className="text-electric">The technician decides.</span>
+              </h2>
+              <p className="text-gray-400">
+                V-SHADOW guides and the person stays in control. Every decision and
+                every physical action remains with the technician. When the two
+                disagree, that moment is recorded and used to make the next version
+                better.
+              </p>
+            </div>
+            <div className="space-y-4">
+              {guardrails.map((rule) => (
+                <div
+                  key={rule}
+                  className="flex items-center gap-3 rounded-lg border border-white/5 bg-surface px-4 py-3"
+                >
+                  <svg className="w-4 h-4 text-electric shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span className="text-sm text-gray-400">{rule}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Who it is for */}
+      <section className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold text-white mb-12 text-balance">
+            Built for the vehicle you have never worked on
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {audiences.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-xl border border-white/5 bg-surface p-6"
+              >
+                <h3 className="text-white font-semibold mb-3">{item.title}</h3>
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Where it stands */}
+      <section className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-3xl font-bold text-white mb-4 text-center">
+            Where it stands
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-center mb-12">
+            V-SHADOW is in development and is not yet available. It grows out of
+            SARATHI, our voice assistant that ran fully offline on an NVIDIA Jetson.
+          </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            {stages.map((item) => (
+              <div key={item.step} className="text-center">
+                <div className="h-16 px-5 rounded-2xl bg-electric/10 text-electric mx-auto mb-4 inline-flex items-center justify-center text-lg font-bold">
+                  {item.step}
+                </div>
+                <h3 className="text-white font-semibold mb-3">{item.title}</h3>
+                <p className="text-sm text-gray-400">{item.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            Help shape <span className="whitespace-nowrap">V-SHADOW</span>
+          </h2>
+          <p className="text-gray-400 mb-10 max-w-xl mx-auto">
+            We are looking for technicians, repair shops and fleet operators who
+            want to test guided repair with us.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center justify-center bg-electric hover:bg-electric-dark text-white font-medium px-8 py-3.5 rounded-lg transition-colors text-lg"
+          >
+            Get in Touch
+          </Link>
+        </div>
+      </section>
+    </>
+  );
+}
