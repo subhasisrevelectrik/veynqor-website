@@ -39,6 +39,11 @@ const items: Item[] = [
     body: "Expanding decoding coverage across more makes and models so V-DRIVE reads more of what more vehicles know.",
   },
   {
+    name: "V-SHADOW",
+    status: "In progress",
+    body: "An AI guide for hands-on vehicle repair. A depth camera, a screen overlay and voice guidance walk a technician through an unfamiliar vehicle one step at a time. First field test: a retractable hardtop repair on a 2009 BMW Z4.",
+  },
+  {
     name: "INSIGHT",
     status: "Planned",
     body: "AI-assisted diagnostics that explain what a pattern of signals actually means, not just that a number changed.",

@@ -135,6 +135,38 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      {/* In development: V-SHADOW */}
+      <section className="pb-24 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-2xl border border-white/5 bg-surface p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-8">
+            <div className="flex-1">
+              <div className="mb-4">
+                <span className="text-xs font-medium px-3 py-1 rounded-full border bg-electric/10 text-electric border-electric/20">
+                  In development
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold text-white mb-1">V-SHADOW</h2>
+              <p className="text-electric text-sm font-medium mb-4">AI Repair Guide</p>
+              <p className="text-gray-400 max-w-3xl">
+                An AI guide for hands-on vehicle repair. A depth camera watches the
+                work area, a screen marks the next connector or bolt, and a voice
+                talks the technician through a vehicle they have never worked on.
+                The AI advises and the technician decides.
+              </p>
+            </div>
+            <Link
+              href="/products/v-shadow"
+              className="inline-flex items-center text-sm text-electric font-medium hover:gap-2 gap-1 transition-all shrink-0"
+            >
+              Learn about V-SHADOW
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Better Together */}
       <section className="py-24 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto">

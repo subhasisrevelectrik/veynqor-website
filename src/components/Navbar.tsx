@@ -6,6 +6,7 @@ import { useState } from "react";
 const productLinks = [
   { href: "/products/v-drive", label: "V-DRIVE" },
   { href: "/products/signal", label: "SIGNAL" },
+  { href: "/products/v-shadow", label: "V-SHADOW" },
   { href: "/products/signal/demo", label: "Live Demo" },
   { href: "/products", label: "Overview" },
 ];

@@ -30,6 +30,9 @@ export default function Footer() {
               <Link href="/products/signal" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">
                 SIGNAL
               </Link>
+              <Link href="/products/v-shadow" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">
+                V-SHADOW
+              </Link>
               <Link href="/products/signal/demo" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">
                 Live Demo
               </Link>

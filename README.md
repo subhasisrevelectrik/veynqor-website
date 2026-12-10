@@ -22,6 +22,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | `/products` | Product overview (V-DRIVE + SIGNAL) |
 | `/products/v-drive` | V-DRIVE edge telemetry device details |
 | `/products/signal` | SIGNAL cloud analytics platform details |
+| `/products/v-shadow` | V-SHADOW AI repair guide (in development) |
 | `/use-cases` | Use cases (Turo Hosts, Fleet Operators, Transit, Rental) |
 | `/contact` | Contact / demo request form |
 | `/privacy` | Privacy policy |
