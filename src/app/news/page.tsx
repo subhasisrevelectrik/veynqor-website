@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Newsroom",
   description:
-    "Follow the Veynqor build: product updates, the V-DRIVE Kickstarter, and where to follow along across every channel. Press and media resources available on request.",
+    "Follow the Veynqor build: product updates and where to follow along across every channel. Press and media resources available on request.",
 };
 
 const channels = [
@@ -28,21 +28,20 @@ export default function NewsPage() {
             Newsroom
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl">
-            We build in the open. Follow the V-DRIVE launch and our product updates across the channels below,
-            or get them in your inbox.
+            We build in the open. Follow our product updates across the channels below.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
             <Link
-              href="/kickstarter#notify"
+              href="/roadmap"
               className="inline-flex items-center gap-2 bg-electric hover:bg-electric-dark text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
             >
-              Join the launch list
+              See the Roadmap
             </Link>
             <Link
-              href="/kickstarter"
+              href="/contact"
               className="inline-flex items-center gap-2 border border-white/15 hover:border-white/30 text-white font-medium px-5 py-2.5 rounded-lg transition-colors"
             >
-              The Kickstarter
+              Contact Us
             </Link>
           </div>
         </div>

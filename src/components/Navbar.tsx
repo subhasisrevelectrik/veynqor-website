@@ -2,16 +2,21 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ENGINEERING_VIEW_URL, SIGNAL_APP_URL } from "@/lib/links";
 
-const productLinks = [
+type NavLink = { href: string; label: string; external?: boolean };
+
+const productLinks: NavLink[] = [
   { href: "/products/v-drive", label: "V-DRIVE" },
   { href: "/products/signal", label: "SIGNAL" },
   { href: "/products/v-shadow", label: "V-SHADOW" },
   { href: "/products/signal/demo", label: "Live Demo" },
   { href: "/products", label: "Overview" },
+  { href: SIGNAL_APP_URL, label: "SIGNAL app", external: true },
+  { href: ENGINEERING_VIEW_URL, label: "Engineering view", external: true },
 ];
 
-const companyLinks = [
+const companyLinks: NavLink[] = [
   { href: "/team", label: "Team" },
   { href: "/roadmap", label: "Roadmap" },
   { href: "/news", label: "Newsroom" },
@@ -25,7 +30,35 @@ function Chevron() {
   );
 }
 
-function Dropdown({ label, links }: { label: string; links: { href: string; label: string }[] }) {
+function ExternalIcon() {
+  return (
+    <svg className="w-3.5 h-3.5 opacity-60 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
+    </svg>
+  );
+}
+
+// Internal pages use Link. The SIGNAL apps open in a new tab.
+function NavItem({ link, className, onClick }: { link: NavLink; className: string; onClick?: () => void }) {
+  if (link.external) {
+    return (
+      <a href={link.href} target="_blank" rel="noopener noreferrer" className={className} onClick={onClick}>
+        <span className="inline-flex items-center gap-1.5">
+          {link.label}
+          <ExternalIcon />
+        </span>
+        <span className="sr-only"> (opens in a new tab)</span>
+      </a>
+    );
+  }
+  return (
+    <Link href={link.href} className={className} onClick={onClick}>
+      {link.label}
+    </Link>
+  );
+}
+
+function Dropdown({ label, links }: { label: string; links: NavLink[] }) {
   return (
     <div className="relative group">
       <button className="flex items-center gap-1 text-sm text-gray-400 hover:text-white transition-colors py-2">
@@ -35,13 +68,11 @@ function Dropdown({ label, links }: { label: string; links: { href: string; labe
       <div className="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block">
         <div className="min-w-[200px] rounded-xl border border-white/10 bg-navy-900/95 backdrop-blur shadow-xl p-2">
           {links.map((l) => (
-            <Link
+            <NavItem
               key={l.href}
-              href={l.href}
+              link={l}
               className="block rounded-lg px-3 py-2 text-sm text-gray-400 hover:text-white hover:bg-white/5 transition-colors"
-            >
-              {l.label}
-            </Link>
+            />
           ))}
         </div>
       </div>
@@ -75,9 +106,6 @@ export default function Navbar() {
             Partners
           </Link>
           <Dropdown label="Company" links={companyLinks} />
-          <Link href="/kickstarter" className="text-sm text-electric hover:text-white font-medium transition-colors py-2">
-            Kickstarter
-          </Link>
           <Link
             href="/contact"
             className="text-sm bg-electric hover:bg-electric-dark text-white px-4 py-2 rounded-lg transition-colors"
@@ -110,9 +138,7 @@ export default function Navbar() {
               <p className="text-xs uppercase tracking-wider text-gray-600 mb-2">Product</p>
               <div className="flex flex-col gap-2 pl-1">
                 {productLinks.map((l) => (
-                  <Link key={l.href} href={l.href} className="text-gray-300 hover:text-white" onClick={() => setMobileOpen(false)}>
-                    {l.label}
-                  </Link>
+                  <NavItem key={l.href} link={l} className="text-gray-300 hover:text-white" onClick={() => setMobileOpen(false)} />
                 ))}
               </div>
             </div>
@@ -137,13 +163,6 @@ export default function Navbar() {
                 ))}
               </div>
             </div>
-            <Link
-              href="/kickstarter"
-              className="text-electric font-medium hover:text-white"
-              onClick={() => setMobileOpen(false)}
-            >
-              Kickstarter
-            </Link>
             <Link
               href="/contact"
               className="bg-electric hover:bg-electric-dark text-white px-4 py-2.5 rounded-lg transition-colors text-center"

@@ -1,5 +1,11 @@
 import Link from "next/link";
 import SocialLinks from "@/components/SocialLinks";
+import { ENGINEERING_VIEW_URL, SIGNAL_APP_URL } from "@/lib/links";
+
+const appLinks = [
+  { href: SIGNAL_APP_URL, label: "SIGNAL app" },
+  { href: ENGINEERING_VIEW_URL, label: "Engineering view" },
+];
 
 export default function Footer() {
   return (
@@ -39,6 +45,21 @@ export default function Footer() {
               <Link href="/products" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">
                 Overview
               </Link>
+              {appLinks.map((app) => (
+                <a
+                  key={app.href}
+                  href={app.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-300 transition-colors"
+                >
+                  {app.label}
+                  <svg className="w-3 h-3 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
+                  </svg>
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
             </div>
           </div>
 
@@ -66,10 +87,7 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-sm font-semibold mb-4">Get Started</h4>
             <div className="flex flex-col gap-2">
-              <Link href="/kickstarter" className="text-sm text-electric hover:text-white transition-colors">
-                Back us on Kickstarter
-              </Link>
-              <Link href="/contact" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">
+              <Link href="/contact" className="text-sm text-electric hover:text-white transition-colors">
                 Book a Fleet Assessment
               </Link>
               <Link href="/contact" className="text-sm text-gray-500 hover:text-gray-300 transition-colors">

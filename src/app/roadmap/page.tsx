@@ -21,7 +21,7 @@ const items: Item[] = [
   {
     name: "V-DRIVE",
     status: "Available",
-    body: "The plug-and-play CAN bus edge device. 4G LTE, GPS, offline buffering, and over-the-air updates. Launching to backers on Kickstarter.",
+    body: "The plug-and-play CAN bus edge device. 4G LTE, GPS, offline buffering, and over-the-air updates. Installed on the 2023 Chevy Bolt EUV that feeds the SIGNAL demo.",
   },
   {
     name: "SIGNAL dashboard",
@@ -41,7 +41,7 @@ const items: Item[] = [
   {
     name: "V-SHADOW",
     status: "In progress",
-    body: "An AI guide for hands-on vehicle repair. A depth camera, a screen overlay and voice guidance walk a technician through an unfamiliar vehicle one step at a time. First field test: a retractable hardtop repair on a 2009 BMW Z4.",
+    body: "An AI guide for hands-on vehicle repair, developed for NVIDIA DGX Spark. A depth camera, a screen overlay and voice guidance walk a technician through an unfamiliar vehicle one step at a time. First field test: a retractable hardtop repair on a 2009 BMW Z4.",
   },
   {
     name: "INSIGHT",
@@ -114,10 +114,10 @@ export default function RoadmapPage() {
             learn from real fleets.
           </p>
           <Link
-            href="/kickstarter"
+            href="/contact"
             className="inline-flex items-center gap-2 bg-electric hover:bg-electric-dark text-white font-medium px-6 py-3 rounded-lg transition-colors"
           >
-            Start with V-DRIVE on Kickstarter
+            Start a Pilot
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>

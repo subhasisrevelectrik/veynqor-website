@@ -43,7 +43,61 @@ export default function VShadowPage() {
     {
       title: "Runs on Site",
       description:
-        "V-SHADOW is built to run on local NVIDIA hardware, so it works where the connection is poor. A larger cloud model checks the hard questions.",
+        "V-SHADOW is developed for NVIDIA DGX Spark, so the models run on site and keep working where the connection is poor. A larger cloud model checks the hard questions.",
+    },
+  ];
+
+  type StackStatus = "Development target" | "Used in SARATHI" | "Planned";
+
+  const stackStatusStyle: Record<StackStatus, string> = {
+    "Development target": "bg-electric/10 text-electric border-electric/20",
+    "Used in SARATHI": "bg-cyan/10 text-cyan border-cyan/20",
+    Planned: "bg-white/5 text-gray-400 border-white/10",
+  };
+
+  const stack: { name: string; role: string; status: StackStatus }[] = [
+    {
+      name: "NVIDIA DGX Spark",
+      role: "The local models, the orchestration and the safety gates are built to run on it, next to the vehicle.",
+      status: "Development target",
+    },
+    {
+      name: "NVIDIA Jetson Orin Nano",
+      role: "Ran SARATHI, the offline voice assistant that V-SHADOW grew out of.",
+      status: "Used in SARATHI",
+    },
+    {
+      name: "FoundationPose",
+      role: "Tracks the position and orientation of each part in 3D from depth video, so the marks stay on the right part.",
+      status: "Planned",
+    },
+    {
+      name: "NVIDIA Isaac ROS",
+      role: "Camera and perception pipelines that feed the guidance.",
+      status: "Planned",
+    },
+    {
+      name: "NVIDIA TensorRT",
+      role: "Optimized inference, so the local models answer fast enough for hands-on work.",
+      status: "Planned",
+    },
+    {
+      name: "Jetson AGX Thor class module",
+      role: "A compact module for a unit that travels to the vehicle.",
+      status: "Planned",
+    },
+  ];
+
+  const testVehicle = [
+    {
+      src: "/images/v-shadow/z4-roof-up.jpg",
+      alt: "The 2009 BMW Z4 test vehicle with its hardtop closed",
+      label: "Hardtop closed",
+    },
+    {
+      src: "/images/v-shadow/z4-roof-down.jpg",
+      alt: "The same Z4 with its hardtop folded into the trunk",
+      label: "Hardtop folded into the trunk",
     },
   ];
 
@@ -173,6 +227,61 @@ export default function VShadowPage() {
         </div>
       </section>
 
+      {/* NVIDIA stack */}
+      <section className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12 items-start">
+          <div>
+            <h2 className="text-3xl font-bold text-white mb-4">Built on NVIDIA</h2>
+            <p className="text-gray-400">
+              The models run on NVIDIA hardware next to the vehicle. DGX Spark is the
+              development target today, and the rest of the stack is planned.
+            </p>
+            <figure className="mt-8">
+              <div className="relative w-fit mx-auto">
+                <img
+                  src="/images/v-shadow/v-shadow-wearable-concept.jpg"
+                  alt="Concept render of a wearable unit: a depth camera on a head strap, display glasses, and a computer and battery on a belt"
+                  width={720}
+                  height={1505}
+                  className="h-[480px] lg:h-[560px] w-auto rounded-2xl border border-white/10"
+                />
+                <span className="absolute top-3 left-3 text-xs font-medium px-2.5 py-0.5 rounded-full border bg-navy-900/80 text-gray-300 border-white/10">
+                  Concept render
+                </span>
+              </div>
+              <figcaption className="mt-3 text-sm text-gray-500 text-center">
+                A wearable unit for work at the vehicle: a depth camera on the head, a
+                display in the glasses and compute on the belt.
+              </figcaption>
+            </figure>
+          </div>
+          <div className="lg:col-span-2">
+            <div className="grid sm:grid-cols-2 gap-6">
+              {stack.map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-xl border border-white/5 bg-surface p-6"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <h3 className="text-white font-semibold">{item.name}</h3>
+                    <span
+                      className={`text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${stackStatusStyle[item.status]}`}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-400 leading-relaxed">{item.role}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-600 mt-8">
+              NVIDIA and the NVIDIA product names on this page are trademarks of NVIDIA
+              Corporation.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Human in control */}
       <section className="py-24 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
@@ -237,7 +346,8 @@ export default function VShadowPage() {
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-center mb-12">
             V-SHADOW is in development and is not yet available. It grows out of
-            SARATHI, our voice assistant that ran fully offline on an NVIDIA Jetson.
+            SARATHI, our voice assistant that ran fully offline on an NVIDIA Jetson
+            Orin Nano.
           </p>
           <div className="grid md:grid-cols-3 gap-8">
             {stages.map((item) => (
@@ -249,6 +359,31 @@ export default function VShadowPage() {
                 <p className="text-sm text-gray-400">{item.description}</p>
               </div>
             ))}
+          </div>
+
+          {/* The first test vehicle */}
+          <div className="mt-16">
+            <div className="grid sm:grid-cols-2 gap-6">
+              {testVehicle.map((shot) => (
+                <figure key={shot.src}>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={1400}
+                    height={1050}
+                    className="w-full h-auto rounded-2xl border border-white/10"
+                  />
+                  <figcaption className="mt-3 text-sm text-gray-500">{shot.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-8 text-gray-400 max-w-2xl mx-auto text-center">
+              The first test vehicle is a 2009 BMW Z4. Its retractable hardtop folds
+              into the trunk, and that mechanism is the first repair V-SHADOW guides.
+            </p>
+            <p className="mt-3 text-xs text-gray-600 text-center">
+              BMW and Z4 are trademarks of BMW AG. Veynqor is not affiliated with BMW.
+            </p>
           </div>
         </div>
       </section>
