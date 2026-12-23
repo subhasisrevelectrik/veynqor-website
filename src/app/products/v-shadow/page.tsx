@@ -88,6 +88,19 @@ export default function VShadowPage() {
     },
   ];
 
+  const testVehicle = [
+    {
+      src: "/images/v-shadow/z4-roof-up.jpg",
+      alt: "The 2009 BMW Z4 test vehicle with its hardtop closed",
+      label: "Hardtop closed",
+    },
+    {
+      src: "/images/v-shadow/z4-roof-down.jpg",
+      alt: "The same Z4 with its hardtop folded into the trunk",
+      label: "Hardtop folded into the trunk",
+    },
+  ];
+
   const guardrails = [
     "Reads vehicle data and never writes to it",
     "Rules and safety gates around every session",
@@ -216,36 +229,56 @@ export default function VShadowPage() {
 
       {/* NVIDIA stack */}
       <section className="py-24 px-6 border-t border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-3 gap-12 items-start">
+          <div>
             <h2 className="text-3xl font-bold text-white mb-4">Built on NVIDIA</h2>
             <p className="text-gray-400">
               The models run on NVIDIA hardware next to the vehicle. DGX Spark is the
               development target today, and the rest of the stack is planned.
             </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {stack.map((item) => (
-              <div
-                key={item.name}
-                className="rounded-xl border border-white/5 bg-surface p-6"
-              >
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <h3 className="text-white font-semibold">{item.name}</h3>
-                  <span
-                    className={`text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${stackStatusStyle[item.status]}`}
-                  >
-                    {item.status}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-400 leading-relaxed">{item.role}</p>
+            <figure className="mt-8">
+              <div className="relative w-fit mx-auto">
+                <img
+                  src="/images/v-shadow/v-shadow-wearable-concept.jpg"
+                  alt="Concept render of a wearable unit: a depth camera on a head strap, display glasses, and a computer and battery on a belt"
+                  width={720}
+                  height={1505}
+                  className="h-[480px] lg:h-[560px] w-auto rounded-2xl border border-white/10"
+                />
+                <span className="absolute top-3 left-3 text-xs font-medium px-2.5 py-0.5 rounded-full border bg-navy-900/80 text-gray-300 border-white/10">
+                  Concept render
+                </span>
               </div>
-            ))}
+              <figcaption className="mt-3 text-sm text-gray-500 text-center">
+                A wearable unit for work at the vehicle: a depth camera on the head, a
+                display in the glasses and compute on the belt.
+              </figcaption>
+            </figure>
           </div>
-          <p className="text-xs text-gray-600 mt-8">
-            NVIDIA and the NVIDIA product names on this page are trademarks of NVIDIA
-            Corporation.
-          </p>
+          <div className="lg:col-span-2">
+            <div className="grid sm:grid-cols-2 gap-6">
+              {stack.map((item) => (
+                <div
+                  key={item.name}
+                  className="rounded-xl border border-white/5 bg-surface p-6"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-3">
+                    <h3 className="text-white font-semibold">{item.name}</h3>
+                    <span
+                      className={`text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${stackStatusStyle[item.status]}`}
+                    >
+                      {item.status}
+                    </span>
+                  </div>
+                  <p className="text-sm text-gray-400 leading-relaxed">{item.role}</p>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-gray-600 mt-8">
+              NVIDIA and the NVIDIA product names on this page are trademarks of NVIDIA
+              Corporation.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -326,6 +359,31 @@ export default function VShadowPage() {
                 <p className="text-sm text-gray-400">{item.description}</p>
               </div>
             ))}
+          </div>
+
+          {/* The first test vehicle */}
+          <div className="mt-16">
+            <div className="grid sm:grid-cols-2 gap-6">
+              {testVehicle.map((shot) => (
+                <figure key={shot.src}>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width={1400}
+                    height={1050}
+                    className="w-full h-auto rounded-2xl border border-white/10"
+                  />
+                  <figcaption className="mt-3 text-sm text-gray-500">{shot.label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="mt-8 text-gray-400 max-w-2xl mx-auto text-center">
+              The first test vehicle is a 2009 BMW Z4. Its retractable hardtop folds
+              into the trunk, and that mechanism is the first repair V-SHADOW guides.
+            </p>
+            <p className="mt-3 text-xs text-gray-600 text-center">
+              BMW and Z4 are trademarks of BMW AG. Veynqor is not affiliated with BMW.
+            </p>
           </div>
         </div>
       </section>
