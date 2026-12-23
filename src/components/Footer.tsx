@@ -24,6 +24,13 @@ export default function Footer() {
             <p className="text-sm text-gray-500 mb-4">
               Fleet intelligence infrastructure for commercial EV operators.
             </p>
+            <img
+              src="/images/nvidia/nvidia-inception-program-badge.svg"
+              alt="NVIDIA Inception Program member"
+              width={500}
+              height={216}
+              className="h-12 w-auto mb-5"
+            />
             <SocialLinks />
           </div>
 
@@ -111,6 +118,10 @@ export default function Footer() {
             A California C Corporation
           </p>
         </div>
+        <p className="text-xs text-gray-600 mt-4 text-center md:text-left">
+          &copy; {new Date().getFullYear()} NVIDIA, the NVIDIA logo, DGX, Isaac, Jetson, and TensorRT are
+          trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.
+        </p>
       </div>
     </footer>
   );
