@@ -99,6 +99,29 @@ export default function PartnersPage() {
         </div>
       </section>
 
+      {/* NVIDIA Inception */}
+      <section className="py-20 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+          <img
+            src="/images/nvidia/nvidia-inception-program-badge.svg"
+            alt="NVIDIA Inception Program member"
+            width={500}
+            height={216}
+            className="h-12 w-auto self-start md:self-center"
+          />
+          <div>
+            <h2 className="text-3xl font-bold text-white mb-4">NVIDIA Inception</h2>
+            <p className="text-gray-400 max-w-2xl">
+              Veynqor is a member of NVIDIA Inception, NVIDIA&apos;s program for startups.{" "}
+              <Link href="/products/v-shadow" className="text-electric hover:text-white transition-colors">
+                V-SHADOW
+              </Link>
+              , our AI repair guide, is developed for NVIDIA DGX Spark.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Become a partner */}
       <section className="py-24 px-6 border-t border-white/5">
         <div className="max-w-2xl mx-auto text-center">

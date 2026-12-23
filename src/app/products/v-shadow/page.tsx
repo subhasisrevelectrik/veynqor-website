@@ -236,6 +236,9 @@ export default function VShadowPage() {
               The models run on NVIDIA hardware next to the vehicle. DGX Spark is the
               development target today, and the rest of the stack is planned.
             </p>
+            <p className="text-gray-400 mt-4">
+              Veynqor is a member of NVIDIA Inception.
+            </p>
             <figure className="mt-8">
               <div className="relative w-fit mx-auto">
                 <img
@@ -274,10 +277,6 @@ export default function VShadowPage() {
                 </div>
               ))}
             </div>
-            <p className="text-xs text-gray-600 mt-8">
-              NVIDIA and the NVIDIA product names on this page are trademarks of NVIDIA
-              Corporation.
-            </p>
           </div>
         </div>
       </section>
