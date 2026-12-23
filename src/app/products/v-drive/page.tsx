@@ -114,6 +114,39 @@ export default function RDrivePage() {
         </div>
       </section>
 
+      {/* 2026 pilot result */}
+      <section className="py-16 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-2xl border border-electric/20 bg-surface p-8 md:p-10 grid md:grid-cols-3 gap-8 items-center">
+            <div className="md:col-span-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-electric mb-3">
+                2026 fleet pilot
+              </p>
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                It found a fault the vehicle never logged
+              </h2>
+              <p className="text-gray-400 leading-relaxed">
+                On an electric airport shuttle in our 2026 fleet pilot, V-DRIVE data exposed a
+                high-voltage interlock fault that had logged no fault code on the vehicle.
+                Bus-level forensics on the recorded CAN data tracked it down. A scan tool that
+                reads fault codes would have missed it.
+              </p>
+            </div>
+            <div className="md:justify-self-end">
+              <Link
+                href="/partners"
+                className="inline-flex items-center gap-2 text-electric hover:text-white font-medium transition-colors"
+              >
+                Meet our pilot partners
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Capabilities */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">
