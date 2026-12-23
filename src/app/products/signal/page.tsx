@@ -105,58 +105,28 @@ export default function SignalPage() {
               </p>
             </div>
 
-            {/* Dashboard mockup */}
-            <div className="rounded-2xl border border-white/10 bg-navy-900 overflow-hidden">
+            {/* Live dashboard screenshot */}
+            <a
+              href={SIGNAL_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the live SIGNAL dashboard (opens in a new tab)"
+              className="block rounded-2xl border border-white/10 bg-navy-900 overflow-hidden hover:border-white/20 transition-colors"
+            >
               <div className="h-8 bg-navy-800 flex items-center px-4 gap-2">
                 <div className="w-3 h-3 rounded-full bg-red-500/50" />
                 <div className="w-3 h-3 rounded-full bg-yellow-500/50" />
                 <div className="w-3 h-3 rounded-full bg-green-500/50" />
                 <span className="text-xs text-gray-600 ml-2">signal.veynqor.com</span>
               </div>
-              <div className="p-6 space-y-4">
-                {/* Mini chart mockup */}
-                <div className="flex gap-4">
-                  <div className="flex-1 rounded-lg bg-navy-800 p-4">
-                    <div className="text-xs text-gray-500 mb-2">Battery SOC</div>
-                    <div className="text-2xl font-bold text-white">87%</div>
-                    <div className="mt-2 h-1 rounded bg-white/5">
-                      <div className="h-full w-[87%] rounded bg-electric" />
-                    </div>
-                  </div>
-                  <div className="flex-1 rounded-lg bg-navy-800 p-4">
-                    <div className="text-xs text-gray-500 mb-2">Motor Temp</div>
-                    <div className="text-2xl font-bold text-white">62°C</div>
-                    <div className="mt-2 h-1 rounded bg-white/5">
-                      <div className="h-full w-[62%] rounded bg-cyan" />
-                    </div>
-                  </div>
-                </div>
-                {/* Signal chart placeholder */}
-                <div className="rounded-lg bg-navy-800 p-4 h-32 flex items-end gap-[2px]">
-                  {[40, 42, 38, 45, 50, 48, 52, 55, 53, 58, 60, 57, 62, 65, 63, 60, 58, 62, 65, 68, 70, 67, 72, 75, 73, 70, 68, 65, 70, 72].map((h, i) => (
-                    <div
-                      key={i}
-                      className="flex-1 rounded-t bg-electric/60"
-                      style={{ height: `${h}%` }}
-                    />
-                  ))}
-                </div>
-                {/* AI chat mockup */}
-                <div className="rounded-lg bg-navy-800 p-4">
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="w-5 h-5 rounded bg-electric/20 flex items-center justify-center">
-                      <svg className="w-3 h-3 text-electric" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-                      </svg>
-                    </div>
-                    <span className="text-xs text-gray-500">AI Assistant</span>
-                  </div>
-                  <p className="text-xs text-gray-400 italic">
-                    &quot;Bus 42&apos;s battery module 3 is showing 8% faster degradation than fleet average. Recommend inspection within 2 weeks.&quot;
-                  </p>
-                </div>
-              </div>
-            </div>
+              <img
+                src="/images/signal/signal-dashboard-live.webp"
+                alt="The live SIGNAL dashboard for a 2023 Chevy Bolt EUV, with pack voltage, its position on a map, the day's trip route and the trip summary"
+                width={1185}
+                height={840}
+                className="block w-full h-auto"
+              />
+            </a>
           </div>
         </div>
       </section>

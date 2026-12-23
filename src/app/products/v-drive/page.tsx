@@ -95,20 +95,15 @@ export default function RDrivePage() {
               </div>
             </div>
 
-            {/* Device visual placeholder */}
+            {/* Device photo */}
             <div className="flex items-center justify-center">
-              <div className="w-72 h-48 rounded-2xl border-2 border-electric/20 bg-navy-900 flex items-center justify-center relative">
-                <div className="absolute -top-3 left-8 w-2 h-6 rounded-full bg-electric/40" />
-                <div className="absolute -top-3 left-14 w-2 h-6 rounded-full bg-electric/30" />
-                <svg className="w-20 h-20 text-electric/40" fill="none" viewBox="0 0 80 80" stroke="currentColor" strokeWidth={1}>
-                  <rect x="10" y="20" width="60" height="40" rx="6" />
-                  <path d="M22 32h12M46 32h12M22 40h36M22 48h24" />
-                </svg>
-                <div className="absolute bottom-3 right-4 flex gap-1">
-                  <div className="w-2 h-2 rounded-full bg-electric animate-pulse" />
-                  <div className="w-2 h-2 rounded-full bg-cyan/60" />
-                </div>
-              </div>
+              <img
+                src="/images/v-drive/v-drive-device.webp"
+                alt="V-DRIVE in its aluminum enclosure with its OBD-II cable"
+                width={1600}
+                height={1083}
+                className="w-full max-w-2xl h-auto"
+              />
             </div>
           </div>
         </div>
