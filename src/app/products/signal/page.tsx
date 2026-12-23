@@ -161,6 +161,39 @@ export default function SignalPage() {
         </div>
       </section>
 
+      {/* 2026 pilot result */}
+      <section className="py-16 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="rounded-2xl border border-cyan/20 bg-surface p-8 md:p-10 grid md:grid-cols-3 gap-8 items-center">
+            <div className="md:col-span-2">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan mb-3">
+                2026 fleet pilot
+              </p>
+              <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                Signal-level data finds what fault codes miss
+              </h2>
+              <p className="text-gray-400 leading-relaxed">
+                In our 2026 fleet pilot, V-DRIVE data from an electric airport shuttle exposed a
+                high-voltage interlock fault that had logged no fault code on the vehicle.
+                Bus-level forensics on the decoded CAN signals tracked it down. SIGNAL is built
+                to put that kind of evidence in front of your team.
+              </p>
+            </div>
+            <div className="md:justify-self-end">
+              <Link
+                href="/partners"
+                className="inline-flex items-center gap-2 text-cyan hover:text-white font-medium transition-colors"
+              >
+                Meet our pilot partners
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Features Grid */}
       <section className="py-24 px-6">
         <div className="max-w-7xl mx-auto">

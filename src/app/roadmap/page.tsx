@@ -7,10 +7,10 @@ export const metadata: Metadata = {
     "Where Veynqor is headed: V-DRIVE hardware, the SIGNAL dashboard, INSIGHT diagnostics, GUARD predictive alerts, and broader vehicle support.",
 };
 
-type Status = "Available" | "In progress" | "Planned";
+type Status = "In pilot" | "In progress" | "Planned";
 
 const statusStyle: Record<Status, string> = {
-  Available: "bg-cyan/10 text-cyan border-cyan/20",
+  "In pilot": "bg-cyan/10 text-cyan border-cyan/20",
   "In progress": "bg-electric/10 text-electric border-electric/20",
   Planned: "bg-white/5 text-gray-400 border-white/10",
 };
@@ -20,12 +20,12 @@ type Item = { name: string; status: Status; body: string };
 const items: Item[] = [
   {
     name: "V-DRIVE",
-    status: "Available",
-    body: "The plug-and-play CAN bus edge device. 4G LTE, GPS, offline buffering, and over-the-air updates. Installed on the 2023 Chevy Bolt EUV that feeds the SIGNAL demo.",
+    status: "In pilot",
+    body: "The plug-and-play CAN bus edge device. 4G LTE, GPS, offline buffering, and over-the-air updates. Running in a 2026 commercial fleet pilot and on the 2023 Chevy Bolt EUV that feeds the SIGNAL demo.",
   },
   {
     name: "SIGNAL dashboard",
-    status: "Available",
+    status: "In pilot",
     body: "The cloud platform that turns decoded vehicle signals into a dashboard you can read, with live data from real vehicles today.",
   },
   {
@@ -76,11 +76,11 @@ export default function RoadmapPage() {
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl">
             We are building fleet intelligence infrastructure in layers: the device first, then the platform,
-            then the intelligence on top. Here is what is shipping and what is next.
+            then the intelligence on top. Here is what is in pilot today and what is next.
           </p>
 
           <div className="flex flex-wrap gap-3 mt-8">
-            {(["Available", "In progress", "Planned"] as Status[]).map((s) => (
+            {(["In pilot", "In progress", "Planned"] as Status[]).map((s) => (
               <span key={s} className={`text-xs font-medium px-3 py-1 rounded-full border ${statusStyle[s]}`}>
                 {s}
               </span>
