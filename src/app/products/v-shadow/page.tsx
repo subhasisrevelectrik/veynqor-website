@@ -43,7 +43,48 @@ export default function VShadowPage() {
     {
       title: "Runs on Site",
       description:
-        "V-SHADOW is built to run on local NVIDIA hardware, so it works where the connection is poor. A larger cloud model checks the hard questions.",
+        "V-SHADOW is developed for NVIDIA DGX Spark, so the models run on site and keep working where the connection is poor. A larger cloud model checks the hard questions.",
+    },
+  ];
+
+  type StackStatus = "Development target" | "Used in SARATHI" | "Planned";
+
+  const stackStatusStyle: Record<StackStatus, string> = {
+    "Development target": "bg-electric/10 text-electric border-electric/20",
+    "Used in SARATHI": "bg-cyan/10 text-cyan border-cyan/20",
+    Planned: "bg-white/5 text-gray-400 border-white/10",
+  };
+
+  const stack: { name: string; role: string; status: StackStatus }[] = [
+    {
+      name: "NVIDIA DGX Spark",
+      role: "The local models, the orchestration and the safety gates are built to run on it, next to the vehicle.",
+      status: "Development target",
+    },
+    {
+      name: "NVIDIA Jetson Orin Nano",
+      role: "Ran SARATHI, the offline voice assistant that V-SHADOW grew out of.",
+      status: "Used in SARATHI",
+    },
+    {
+      name: "FoundationPose",
+      role: "Tracks the position and orientation of each part in 3D from depth video, so the marks stay on the right part.",
+      status: "Planned",
+    },
+    {
+      name: "NVIDIA Isaac ROS",
+      role: "Camera and perception pipelines that feed the guidance.",
+      status: "Planned",
+    },
+    {
+      name: "NVIDIA TensorRT",
+      role: "Optimized inference, so the local models answer fast enough for hands-on work.",
+      status: "Planned",
+    },
+    {
+      name: "Jetson AGX Thor class module",
+      role: "A compact module for a unit that travels to the vehicle.",
+      status: "Planned",
     },
   ];
 
@@ -173,6 +214,41 @@ export default function VShadowPage() {
         </div>
       </section>
 
+      {/* NVIDIA stack */}
+      <section className="py-24 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-12">
+            <h2 className="text-3xl font-bold text-white mb-4">Built on NVIDIA</h2>
+            <p className="text-gray-400">
+              The models run on NVIDIA hardware next to the vehicle. DGX Spark is the
+              development target today, and the rest of the stack is planned.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {stack.map((item) => (
+              <div
+                key={item.name}
+                className="rounded-xl border border-white/5 bg-surface p-6"
+              >
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <h3 className="text-white font-semibold">{item.name}</h3>
+                  <span
+                    className={`text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${stackStatusStyle[item.status]}`}
+                  >
+                    {item.status}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-400 leading-relaxed">{item.role}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-gray-600 mt-8">
+            NVIDIA and the NVIDIA product names on this page are trademarks of NVIDIA
+            Corporation.
+          </p>
+        </div>
+      </section>
+
       {/* Human in control */}
       <section className="py-24 px-6 border-t border-white/5">
         <div className="max-w-7xl mx-auto">
@@ -237,7 +313,8 @@ export default function VShadowPage() {
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-center mb-12">
             V-SHADOW is in development and is not yet available. It grows out of
-            SARATHI, our voice assistant that ran fully offline on an NVIDIA Jetson.
+            SARATHI, our voice assistant that ran fully offline on an NVIDIA Jetson
+            Orin Nano.
           </p>
           <div className="grid md:grid-cols-3 gap-8">
             {stages.map((item) => (

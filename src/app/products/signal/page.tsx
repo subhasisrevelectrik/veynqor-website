@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ENGINEERING_VIEW_URL, SIGNAL_APP_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "SIGNAL -Cloud Analytics Platform",
+  title: "SIGNAL: Cloud Analytics Platform",
   description:
     "Real-time fleet health dashboards with AI-powered analytics. Visualize every CAN signal, ask questions in plain English, and catch failures before they happen.",
 };
@@ -70,7 +71,7 @@ export default function SignalPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
-                  href="/contact"
+                  href="/products/signal/demo"
                   className="inline-flex items-center justify-center bg-electric hover:bg-electric-dark text-white font-medium px-6 py-3 rounded-lg transition-colors"
                 >
                   See a Live Demo
@@ -82,6 +83,26 @@ export default function SignalPage() {
                   Book a Walkthrough
                 </Link>
               </div>
+              <p className="mt-6 text-sm text-gray-500">
+                Open the live apps:{" "}
+                <a
+                  href={SIGNAL_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-electric hover:text-white transition-colors"
+                >
+                  SIGNAL dashboard
+                </a>
+                <span className="mx-2 text-gray-700" aria-hidden="true">|</span>
+                <a
+                  href={ENGINEERING_VIEW_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-electric hover:text-white transition-colors"
+                >
+                  Engineering view
+                </a>
+              </p>
             </div>
 
             {/* Dashboard mockup */}

@@ -34,8 +34,8 @@ export const metadata: Metadata = {
     siteName: "Veynqor",
     type: "website",
     locale: "en_US",
-    // Branded link-preview card. Replace with nicer art when ready.
-    images: [{ url: "/images/og/og-default.png", width: 1200, height: 630, alt: "Veynqor: Know What Your Car Knows" }],
+    // Branded link-preview card. Uses the homepage tagline.
+    images: [{ url: "/images/og/og-default.png", width: 1200, height: 630, alt: "Veynqor: See Deeper. Act Sooner." }],
   },
   twitter: {
     card: "summary_large_image",

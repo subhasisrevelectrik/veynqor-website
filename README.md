@@ -17,12 +17,12 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Route | Description |
 |-------|-------------|
-| `/` | Homepage — B2B hero ("See Deeper. Act Sooner.") + Kickstarter email capture |
-| `/kickstarter` | Kickstarter pre-launch landing page with email capture |
+| `/` | Homepage: B2B hero ("See Deeper. Act Sooner.") |
 | `/products` | Product overview (V-DRIVE + SIGNAL) |
 | `/products/v-drive` | V-DRIVE edge telemetry device details |
 | `/products/signal` | SIGNAL cloud analytics platform details |
 | `/products/v-shadow` | V-SHADOW AI repair guide (in development) |
+| `/products/signal/demo` | SIGNAL live demo, with links to the SIGNAL app and the engineering view |
 | `/use-cases` | Use cases (Turo Hosts, Fleet Operators, Transit, Rental) |
 | `/contact` | Contact / demo request form |
 | `/privacy` | Privacy policy |
@@ -31,15 +31,18 @@ Open [http://localhost:3000](http://localhost:3000).
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `SLACK_WEBHOOK_URL` | No | Slack webhook for lead notifications (contact form + Kickstarter subscribes) |
-| `KICKSTARTER_LIVE_URL` | No | When set to a non-empty URL (e.g. `https://www.kickstarter.com/projects/veynqor/v-drive`), the `/kickstarter` route issues a **301 redirect** to that URL, preserving UTM query params. When unset or empty, the pre-launch landing page renders normally. This is the launch-day switch. |
+| `SLACK_WEBHOOK_URL` | No | Slack webhook for contact form notifications |
 
-## `/kickstarter` Route Behavior
+## Redirects
 
-- **Pre-launch (default):** Renders a full landing page with hero, proof stats, how-it-works, Turo comparison, founder quote, FAQ, and two email capture forms.
-- **Post-launch:** When `KICKSTARTER_LIVE_URL` is set, Next.js middleware redirects all `/kickstarter` traffic (including UTM params) to the live Kickstarter campaign URL with a 301.
-- **Email capture:** Forms POST to `/api/kickstarter-subscribe`, which currently logs to the server console. The endpoint is a stub awaiting email provider integration.
-- **UTM support:** `utm_source`, `utm_medium`, and `utm_campaign` query params are read server-side, passed to the form as hidden fields, and included in the subscribe payload.
+`/kickstarter` redirects to `/products/v-drive` (set in `next.config.ts`). The Kickstarter
+landing page, its email capture form and the subscribe API were removed because the campaign
+is not running. They remain in git history.
+
+## External app links
+
+The SIGNAL app and the engineering view are linked from the navigation, the footer, the SIGNAL
+page and the live demo page. Their URLs live in one place: `src/lib/links.ts`.
 
 ## Scripts
 

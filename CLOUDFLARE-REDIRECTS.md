@@ -1,6 +1,13 @@
 # Cloudflare redirects for the Kickstarter launch
 
-The canonical page lives at `https://veynqor.com/kickstarter` (built into this app).
+> **Status (December 2026):** the Kickstarter campaign is not running, and the
+> `/kickstarter` page was removed from this app. `/kickstarter` now redirects to
+> `/products/v-drive` (see `next.config.ts`). The two Cloudflare rules below still
+> work, because they land on `/kickstarter`. You can delete them in Cloudflare, or
+> point them straight at `https://veynqor.com/products/v-drive`. The rest of this
+> file describes the original launch setup.
+
+The canonical page lived at `https://veynqor.com/kickstarter` (built into this app).
 Two redirects point at it. Both are set in **Cloudflare**, not in the app, so you can
 flip them at launch in one place without a deploy.
 

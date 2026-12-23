@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ENGINEERING_VIEW_URL, SIGNAL_APP_URL } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "SIGNAL Live Demo",
   description:
-    "See the SIGNAL dashboard with live data from a real 2023 Chevy Bolt EUV. Explore trips, battery health, and vehicle signals, then open the live demo.",
+    "See the SIGNAL dashboard and the engineering view with data from a real 2023 Chevy Bolt EUV. Explore trips and decoded vehicle signals, then open the live apps.",
 };
 
-const shots = [
+type Shot = {
+  src: string;
+  alt: string;
+  caption: string;
+  // Spans both columns of the gallery.
+  span?: boolean;
+  // A tall phone screenshot, shown narrow and centered.
+  narrow?: boolean;
+};
+
+const shots: Shot[] = [
   {
     src: "/images/signal/signal-overview.png",
     alt: "SIGNAL dashboard overview",
@@ -20,19 +31,22 @@ const shots = [
     caption: "Every trip mapped from GPS.",
   },
   {
-    src: "/images/signal/signal-widget-battery.png",
-    alt: "Battery state of charge widget",
-    caption: "Battery state of charge over time.",
+    src: "/images/signal/signal-trip-summary.jpg",
+    alt: "Trip summary widget with distance, top speed, hard braking, duration and the speed profile",
+    caption: "Trip summary with the speed profile.",
   },
   {
-    src: "/images/signal/signal-widget-secondary.png",
-    alt: "Motor and efficiency widget",
-    caption: "Motor temps and efficiency signals.",
+    src: "/images/signal/engineering-view.jpg",
+    alt: "Engineering view plotting HV battery current and voltage over time",
+    caption: "The engineering view: HV battery current and voltage, decoded from the CAN bus.",
+    span: true,
   },
   {
     src: "/images/signal/signal-mobile.png",
     alt: "SIGNAL on mobile",
     caption: "The full dashboard on your phone.",
+    span: true,
+    narrow: true,
   },
 ];
 
@@ -51,19 +65,33 @@ export default function SignalDemoPage() {
           </h1>
           <p className="text-lg text-gray-400 max-w-2xl mb-8">
             This is not a mockup. The demo runs on live data from a real 2023 Chevy Bolt EUV with V-DRIVE
-            installed. Explore the trips, battery health, and decoded signals yourself.
+            installed. Two views read the same data: the SIGNAL dashboard in plain language, and an
+            engineering view with every decoded CAN signal.
           </p>
-          <a
-            href="https://signal.veynqor.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-electric hover:bg-electric-dark text-white font-medium px-6 py-3 rounded-lg transition-colors"
-          >
-            Launch live demo
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
-            </svg>
-          </a>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <a
+              href={SIGNAL_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-electric hover:bg-electric-dark text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            >
+              Launch live demo
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
+              </svg>
+            </a>
+            <a
+              href={ENGINEERING_VIEW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 border border-white/10 hover:border-white/20 text-white font-medium px-6 py-3 rounded-lg transition-colors"
+            >
+              Open the engineering view
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H9m8 0v8" />
+              </svg>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -73,8 +101,14 @@ export default function SignalDemoPage() {
           <div className="grid md:grid-cols-2 gap-6">
             {shots.map((s) => (
               <figure key={s.src} className={s.span ? "md:col-span-2" : ""}>
-                <img src={s.src} alt={s.alt} className="w-full rounded-2xl border border-white/10" />
-                <figcaption className="mt-3 text-sm text-gray-500">{s.caption}</figcaption>
+                <img
+                  src={s.src}
+                  alt={s.alt}
+                  className={`rounded-2xl border border-white/10 ${s.narrow ? "w-full max-w-xs mx-auto" : "w-full"}`}
+                />
+                <figcaption className={`mt-3 text-sm text-gray-500 ${s.narrow ? "text-center" : ""}`}>
+                  {s.caption}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -90,6 +124,10 @@ export default function SignalDemoPage() {
             dashboard you see is built from those decoded signals, the same data the car uses internally, not
             generic OBD-II codes.
           </p>
+          <p className="text-gray-400 mb-3">
+            The engineering view reads the same data in full detail. Pick any decoded CAN signal, set a
+            time range and plot it next to the others.
+          </p>
           <p className="text-gray-400">
             The same platform scales from one personal vehicle to a small fleet.
           </p>
@@ -99,15 +137,16 @@ export default function SignalDemoPage() {
       {/* CTA */}
       <section className="py-24 px-6 border-t border-white/5">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">Want this for your car?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-5">Want this for your vehicles?</h2>
           <p className="text-gray-400 mb-8">
-            V-DRIVE is the device that makes this dashboard possible. It is coming soon to Kickstarter.
+            V-DRIVE is the device that makes this dashboard possible. Start with a pilot on a few of your
+            vehicles and see the data you have been missing.
           </p>
           <Link
-            href="/kickstarter"
+            href="/contact"
             className="inline-flex items-center gap-2 bg-electric hover:bg-electric-dark text-white font-medium px-6 py-3 rounded-lg transition-colors"
           >
-            See the Kickstarter
+            Start a Pilot
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
